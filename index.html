@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aguardente Serra Grande — Desde 1898</title>
+  <meta name="description" content="Aguardente Serra Grande, o aperitivo de todos os tempos. Desde 1898, direto do Engenho Serra Grande em Vitória de Santo Antão, Pernambuco." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amarelo:     #F5B800;
+      --amarelo-esc: #D9A100;
+      --vermelho:    #B71C1C;
+      --vermelho-cl: #E53935;
+      --verde:       #1B5E20;
+      --verde-cl:    #2E7D32;
+      --azul:        #0D47A1;
+      --creme:       #FFF8E7;
+      --marrom:      #3E2723;
+      --branco:      #FFFFFF;
+
+      --font-titulo: 'Abril Fatface', serif;
+      --font-sub:    'Oswald', sans-serif;
+      --font-body:   'Merriweather', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--creme);
+      color: var(--marrom);
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    /* ── Pop-up +18 ──────────────────────────────────────────── */
+    #overlay-18 {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1rem;
+    }
+
+    .popup-box {
+      background: var(--amarelo);
+      border: 6px solid var(--vermelho);
+      border-radius: 12px;
+      padding: 3rem 2.5rem 2.5rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    }
+
+    .popup-box .popup-logo {
+      width: 130px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .popup-box h2 {
+      font-family: var(--font-titulo);
+      font-size: 1.8rem;
+      color: var(--vermelho);
+      line-height: 1.2;
+      margin-bottom: .6rem;
+    }
+
+    .popup-box p {
+      font-family: var(--font-sub);
+      font-size: .95rem;
+      color: var(--marrom);
+      margin-bottom: 2rem;
+      font-weight: 400;
+      letter-spacing: .03em;
+    }
+
+    .popup-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn-sim, .btn-nao {
+      font-family: var(--font-sub);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      padding: .75rem 2.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform .15s, opacity .15s;
+    }
+    .btn-sim:hover, .btn-nao:hover { transform: translateY(-2px); opacity: .9; }
+
+    .btn-sim {
+      background: var(--verde);
+      color: #fff;
+    }
+    .btn-nao {
+      background: var(--vermelho);
+      color: #fff;
+    }
+
+    .popup-aviso {
+      font-family: var(--font-sub);
+      font-size: .78rem;
+      color: var(--marrom);
+      margin-top: 1.5rem;
+      opacity: .7;
+      letter-spacing: .02em;
+    }
+
+    #overlay-negado {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #111;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #fff;
+      text-align: center;
+      padding: 2rem;
+    }
+    #overlay-negado.ativo { display: flex; }
+    #overlay-negado h2 {
+      font-family: var(--font-titulo);
+      font-size: 2rem;
+      color: var(--amarelo);
+      margin-bottom: 1rem;
+    }
+    #overlay-negado p {
+      font-family: var(--font-sub);
+      font-size: 1rem;
+      max-width: 380px;
+      opacity: .8;
+      line-height: 1.6;
+    }
+
+    /* ── Header / Nav ────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--amarelo);
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: .3rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      height: 70px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-family: var(--font-sub);
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--vermelho);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color .2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--vermelho-cl);
+      transition: width .25s;
+    }
+
+    .nav-links a:hover { color: var(--vermelho-cl); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 26px; height: 3px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ── Hero ────────────────────────────────────────────────── */
+    #inicio {
+      background: linear-gradient(160deg, var(--amarelo) 0%, #FFD740 50%, var(--amarelo-esc) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* padrão de cana-de-açúcar estilizado */
+    #inicio::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          -55deg,
+          transparent 0,
+          transparent 40px,
+          rgba(27,94,32,.06) 40px,
+          rgba(27,94,32,.06) 42px
+        );
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-selo {
+      display: inline-block;
+      background: var(--vermelho);
+      color: #fff;
+      font-family: var(--font-sub);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: .35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-texto h1 {
+      font-family: var(--font-titulo);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      color: var(--vermelho);
+      line-height: 1.05;
+      text-shadow: 3px 3px 0 rgba(0,0,0,.12);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-slogan {
+      font-family: var(--font-sub);
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--marrom);
+      font-weight: 400;
+      letter-spacing: .04em;
+      font-style: italic;
+      margin-bottom: 2.5rem;
+      padding-left: 1rem;
+      border-left: 4px solid var(--verde);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-principal {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--verde);
+      color: #fff;
+      font-family: var(--font-sub);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .9rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      box-shadow: 0 4px 14px rgba(27,94,32,.4);
+    }
+    .btn-principal:hover { background: var(--verde-cl); transform: translateY(-2px); }
+
+    .btn-secundario {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: transparent;
+      color: var(--vermelho);
+      font-family: var(--font-sub);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .9rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 2px solid var(--vermelho);
+      transition: all .2s;
+    }
+    .btn-secundario:hover { background: var(--vermelho); color: #fff; }
+
+    .hero-imagem {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .hero-imagem img {
+      max-height: 580px;
+      width: auto;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,.25));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+
+    /* ── Faixa destaque ──────────────────────────────────────── */
+    .faixa-dados {
+      background: var(--vermelho);
+      color: #fff;
+    }
+
+    .faixa-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .faixa-item h3 {
+      font-family: var(--font-titulo);
+      font-size: 2.8rem;
+      color: var(--amarelo);
+      line-height: 1;
+    }
+
+    .faixa-item p {
+      font-family: var(--font-sub);
+      font-size: .9rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .9;
+      margin-top: .3rem;
+    }
+
+    .faixa-divider {
+      width: 1px;
+      background: rgba(255,255,255,.2);
+      margin: 0 auto;
+    }
+
+    /* ── Nossa História ──────────────────────────────────────── */
+    #historia {
+      background: var(--creme);
+      padding: 7rem 2rem;
+      position: relative;
+    }
+
+    #historia::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--verde), var(--amarelo), var(--vermelho));
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--font-sub);
+      font-size: .8rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--verde);
+      font-weight: 700;
+      margin-bottom: .8rem;
+    }
+
+    .section-titulo {
+      font-family: var(--font-titulo);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: 2%;
+      color: var(--vermelho);
+      line-height: 1.2;
+      margin-bottom: 3rem;
+    }
+
+    .historia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .historia-texto p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #4a3728;
+      margin-bottom: 1.3rem;
+    }
+
+    .historia-texto p strong {
+      color: var(--vermelho);
+    }
+
+    .historia-linha {
+      width: 60px;
+      height: 4px;
+      background: var(--amarelo);
+      border-radius: 2px;
+      margin: 2rem 0;
+    }
+
+    .historia-imagem {
+      position: relative;
+      max-width: 150px;
+      margin-left: 100px;
+    }
+
+    .historia-imagem img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 12px 12px 0 var(--amarelo), 16px 16px 0 var(--vermelho);
+    }
+
+    .historia-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: var(--verde);
+      color: #fff;
+      font-family: var(--font-titulo);
+      font-size: 1.6rem;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      border: 4px solid var(--creme);
+      box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    }
+
+    .historia-badge span {
+      font-family: var(--font-sub);
+      font-size: .65rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .85;
+    }
+
+    /* ── Premiações ──────────────────────────────────────────── */
+    #premiacoes {
+      background: var(--verde);
+      padding: 7rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #premiacoes::after {
+      content: '★';
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20rem;
+      color: rgba(255,255,255,.04);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    #premiacoes .section-label { color: var(--amarelo); }
+    #premiacoes .section-titulo { color: #fff; }
+
+    .premiacoes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .premiacao-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 10px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform .25s, background .25s;
+    }
+
+    .premiacao-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,.14);
+    }
+
+    .premiacao-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .premiacao-ano {
+      font-family: var(--font-titulo);
+      font-size: 3rem;
+      color: var(--amarelo);
+      line-height: 1;
+      margin-bottom: .4rem;
+    }
+
+    .premiacao-local {
+      font-family: var(--font-sub);
+      font-size: 1.1rem;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: .05em;
+      margin-bottom: .5rem;
+    }
+
+    .premiacao-desc {
+      font-family: var(--font-body);
+      font-size: .85rem;
+      color: rgba(255,255,255,.75);
+      line-height: 1.6;
+    }
+
+    .premiacao-medalha {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--amarelo);
+      color: var(--marrom);
+      font-family: var(--font-sub);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .3rem .9rem;
+      border-radius: 20px;
+    }
+
+    /* ── Produto ─────────────────────────────────────────────── */
+    #produto {
+      background: var(--amarelo);
+      padding: 7rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #produto::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent 0, transparent 30px,
+        rgba(255,255,255,.07) 30px, rgba(255,255,255,.07) 32px
+      );
+      pointer-events: none;
+    }
+
+    #produto .section-label { color: var(--verde); }
+    #produto .section-titulo { color: var(--vermelho); }
+
+    .produto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .produto-foto {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .produto-foto img {
+      height: 500px;
+      width: auto;
+      filter: drop-shadow(0 24px 48px rgba(0,0,0,.3));
+      position: relative;
+      z-index: 1;
+    }
+
+    .produto-foto::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(27,94,32,.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .produto-info h3 {
+      font-family: var(--font-sub);
+      font-size: .85rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--verde);
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+
+    .produto-nome {
+      font-family: var(--font-titulo);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      color: var(--vermelho);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .produto-subtitulo {
+      font-family: var(--font-sub);
+      font-size: 1rem;
+      color: var(--marrom);
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+
+    .produto-attrs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .attr-item {
+      background: rgba(255,255,255,.55);
+      border-radius: 6px;
+      padding: .9rem 1rem;
+      border-left: 3px solid var(--verde);
+    }
+
+    .attr-item .attr-label {
+      font-family: var(--font-sub);
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--verde);
+      font-weight: 700;
+      display: block;
+      margin-bottom: .2rem;
+    }
+
+    .attr-item .attr-valor {
+      font-family: var(--font-body);
+      font-size: .9rem;
+      color: var(--marrom);
+      font-weight: 700;
+    }
+
+    .produto-texto {
+      font-size: .95rem;
+      line-height: 1.8;
+      color: var(--marrom);
+    }
+
+    /* ── Contato ─────────────────────────────────────────────── */
+    #contato {
+      background: var(--marrom);
+      padding: 7rem 2rem;
+    }
+
+    #contato .section-label { color: var(--amarelo); }
+    #contato .section-titulo { color: #fff; }
+
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 1rem;
+      align-items: start;
+    }
+
+    .contato-texto {
+      font-size: .95rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 2.5rem;
+    }
+
+    .contato-canais {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .canal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: var(--font-sub);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      transition: transform .15s, opacity .15s;
+    }
+
+    .canal-btn:hover { transform: translateX(6px); opacity: .9; }
+
+    .canal-whats {
+      background: var(--verde);
+      color: #fff;
+    }
+
+    .canal-insta {
+      background: var(--vermelho);
+      color: #fff;
+    }
+
+    .canal-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .canal-info strong { display: block; font-size: 1.05rem; }
+    .canal-info span { font-size: .82rem; opacity: .85; font-weight: 400; }
+
+    .contato-mapa {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      padding: 2.5rem;
+    }
+
+    .contato-mapa h3 {
+      font-family: var(--font-sub);
+      font-size: 1rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .contato-mapa p {
+      font-size: .9rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.7;
+      margin-bottom: .5rem;
+    }
+
+    .contato-mapa .detalhe {
+      font-family: var(--font-sub);
+      color: rgba(255,255,255,.5);
+      font-size: .8rem;
+      letter-spacing: .05em;
+    }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    footer {
+      background: #1a0f0a;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    footer .footer-logo {
+      height: 100px;
+      margin: 0 auto 1rem;
+      opacity: .75;
+    }
+
+    footer p {
+      font-family: var(--font-sub);
+      font-size: .78rem;
+      color: rgba(255,255,255,.35);
+      letter-spacing: .06em;
+      line-height: 1.8;
+    }
+
+    footer .footer-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--amarelo);
+      margin: 1rem auto;
+      opacity: .4;
+    }
+
+    footer .footer-aviso {
+      color: rgba(255,255,255,.25);
+      font-size: .72rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ── Animações de entrada ────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visivel {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Responsivo ──────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.aberto {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--vermelho);
+        padding: 1.5rem 2rem;
+        gap: 1.2rem;
+        box-shadow: 0 8px 24px rgba(0,0,0,.3);
+      }
+      .nav-hamburger { display: flex; }
+
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-cta { justify-content: center; }
+      .hero-imagem img { max-height: 360px; }
+
+      .faixa-inner { grid-template-columns: 1fr; }
+      .faixa-divider { display: none; }
+
+      .historia-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .historia-imagem { order: -1; }
+
+      .premiacoes-grid { grid-template-columns: 1fr; }
+
+      .produto-grid { grid-template-columns: 1fr; text-align: center; }
+      .produto-foto { order: -1; }
+      .produto-foto img { height: 320px; }
+      .produto-attrs { grid-template-columns: 1fr 1fr; }
+
+      .contato-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 500px) {
+      .produto-attrs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Pop-up +18 ──────────────────────────────────────────── -->
+  <div id="overlay-18">
+    <div class="popup-box">
+      <img src="assets/logo-serra-grande.png" alt="Serra Grande" class="popup-logo"
+           onerror="this.style.display='none'" />
+      <h2>Você tem 18 anos ou mais?</h2>
+      <p>Este site é destinado exclusivamente a maiores de idade.<br>Por favor, confirme sua idade para continuar.</p>
+      <div class="popup-btns">
+        <button class="btn-sim" onclick="confirmarIdade()">SIM, tenho +18</button>
+        <button class="btn-nao" onclick="negarIdade()">NÃO</button>
+      </div>
+      <p class="popup-aviso">Ao entrar, você confirma ter idade legal para consumir bebidas alcoólicas.<br>Beba com moderação.</p>
+    </div>
+  </div>
+
+  <div id="overlay-negado">
+    <h2>Acesso restrito</h2>
+    <p>Este site é destinado exclusivamente a maiores de 18 anos. Você não pode acessar este conteúdo.</p>
+  </div>
+
+  <!-- ── Header / Nav ────────────────────────────────────────── -->
+  <header>
+    <nav>
+      <img src="assets/logo-serra-horizontal.png" alt="Aguardente Serra Grande" class="nav-logo"
+           onerror="this.style.display='none'" />
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#historia">História</a></li>
+        <li><a href="#premiacoes">Premiações</a></li>
+        <li><a href="#produto">Produto</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ── Hero ───────────────────────────────────────────────── -->
+  <section id="inicio">
+    <div class="hero-inner">
+      <div class="hero-texto reveal">
+        <span class="hero-selo">Vitória de Santo Antão · Pernambuco</span>
+        <h1>SERRA<br>GRANDE</h1>
+        <p class="hero-slogan">Desde 1898</p>
+        <div class="hero-cta">
+          <a href="#historia" class="btn-principal">Nossa História</a>
+          <a href="#contato" class="btn-secundario">Fale Conosco</a>
+        </div>
+      </div>
+      <div class="hero-imagem reveal">
+        <img src="assets/serra-grande-garrafa.png" alt="Garrafa Aguardente Serra Grande 600ml"
+             onerror="this.src='img/banner-garrafa.jpg'" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Faixa de dados ─────────────────────────────────────── -->
+  <div class="faixa-dados">
+    <div class="faixa-inner">
+      <div class="faixa-item reveal">
+        <h3>1898</h3>
+        <p>Fundação do Engenho</p>
+      </div>
+      <div class="faixa-divider"></div>
+      <div class="faixa-item reveal">
+        <h3>+125</h3>
+        <p>Anos de tradição</p>
+      </div>
+      <div class="faixa-divider"></div>
+      <div class="faixa-item reveal">
+        <h3>3×</h3>
+        <p>Premiada internacionalmente</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Nossa História ─────────────────────────────────────── -->
+  <section id="historia">
+    <div class="section-inner">
+      <p class="section-label reveal">Nossa história</p>
+      <h2 class="section-titulo reveal">Mais de um século<br>de sabor nordestino</h2>
+
+      <div class="historia-grid">
+        <div class="historia-texto reveal">
+          <p>
+            Desde <strong>1898</strong>, a tradição ganha forma, aroma e sabor. A Aguardente Serra Grande nasceu
+            no <strong>Engenho Serra Grande</strong>, na zona rural de Vitória de Santo Antão, pelas mãos de
+            <strong>Ladislau Gomes do Rego</strong>. Mais do que uma bebida, ela carrega uma história
+            construída com dedicação, atravessando gerações da família Rego.
+          </p>
+          <p>
+            Ao longo do tempo, nomes como Alfredo Pinto do Rego, Zair Pinto do Rego e Ivan Pinto do Rego
+            — o saudoso Nanãe — deram continuidade a esse legado, que hoje segue vivo com
+            <strong>Augusto Rego</strong>: preservando a essência, o cuidado artesanal e a identidade que
+            sempre marcaram a Serra Grande.
+          </p>
+          <div class="historia-linha"></div>
+          <p>
+            Reconhecida desde o início do século XX em importantes exposições internacionais, a Serra Grande
+            atravessou mais de <strong>125 anos</strong> sem perder o sabor marcante que a consagrou. Uma bebida
+            que é, ao mesmo tempo, patrimônio e presente — do nordeste para o Brasil.
+          </p>
+        </div>
+
+        <div class="historia-imagem reveal">
+          <img src="assets/serra-grande-garrafa.png" alt="Aguardente Serra Grande"
+               onerror="this.src='assets/serra-grande-garrafa.png'" />
+          <div class="historia-badge">
+            1898
+            <span>Desde</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Premiações ─────────────────────────────────────────── -->
+  <section id="premiacoes">
+    <div class="section-inner">
+      <p class="section-label reveal">Reconhecimento mundial</p>
+      <h2 class="section-titulo reveal">Premiada em três<br>continentes</h2>
+
+      <div class="premiacoes-grid">
+        <div class="premiacao-card reveal">
+          
+          <div class="premiacao-ano">1908</div>
+          <div class="premiacao-local">Brasil</div>
+          <p class="premiacao-desc">Reconhecimento em exposição nacional, marcando o primeiro destaque oficial da aguardente Serra Grande no cenário brasileiro.</p>
+          <span class="premiacao-medalha">Exposição Nacional</span>
+        </div>
+
+        <div class="premiacao-card reveal">
+          
+          <div class="premiacao-ano">1910</div>
+          <div class="premiacao-local">Bruxelas · Bélgica</div>
+          <p class="premiacao-desc">A maior conquista da marca: medalha de ouro na Exposição Internacional de Bruxelas, colocando a aguardente pernambucana no mapa do mundo.</p>
+          <span class="premiacao-medalha">Medalha de Ouro</span>
+        </div>
+
+        <div class="premiacao-card reveal">
+          
+          <div class="premiacao-ano">1911</div>
+          <div class="premiacao-local">Turim · Itália</div>
+          <p class="premiacao-desc">Premiada na Exposição Internacional de Turim, confirmando a qualidade da Serra Grande perante os maiores paladares da Europa.</p>
+          <span class="premiacao-medalha">Exposição Internacional</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Produto ────────────────────────────────────────────── -->
+  <section id="produto">
+    <div class="section-inner">
+      <p class="section-label reveal">O Produto</p>
+      <h2 class="section-titulo reveal">Fermentada e destilada<br>com sinceridade</h2>
+
+      <div class="produto-grid">
+        <div class="produto-foto reveal">
+          <img src="assets/serra-grande-garrafa.png" alt="Garrafa Serra Grande 600ml"
+               onerror="this.src='img/banner-vertical.jpg'" />
+        </div>
+
+        <div class="produto-info reveal">
+          <h3>Aguardente de Cana Adoçada</h3>
+          <p class="produto-nome">Serra Grande<br>600ml</p>
+          <p class="produto-subtitulo">Fazenda Serra Grande · Vitória de Santo Antão · PE</p>
+
+          <div class="produto-attrs">
+            <div class="attr-item">
+              <span class="attr-label">Tipo</span>
+              <span class="attr-valor">Cachaça Branca Adoçada</span>
+            </div>
+            <div class="attr-item">
+              <span class="attr-label">Origem</span>
+              <span class="attr-valor">Vitória de Santo Antão, PE</span>
+            </div>
+            <div class="attr-item">
+              <span class="attr-label">Volume</span>
+              <span class="attr-valor">600ml</span>
+            </div>
+            <div class="attr-item">
+              <span class="attr-label">Produção</span>
+              <span class="attr-valor">Fermentado e Destilado</span>
+            </div>
+          </div>
+
+          <p class="produto-texto">
+            Produzida na terra que a viu nascer, a Serra Grande mantém o processo artesanal herdado de
+            Ladislau Gomes do Rego. Cada garrafa é uma expressão fiel da cana cultivada no coração do
+            Nordeste — com sabor honesto, encorpado, que acompanha os momentos mais genuínos da vida.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contato ────────────────────────────────────────────── -->
+  <section id="contato">
+    <div class="section-inner">
+      <p class="section-label reveal">Fale com a gente</p>
+      <h2 class="section-titulo reveal">Entre em contato</h2>
+
+      <div class="contato-grid">
+        <div>
+          <p class="contato-texto">
+            Quer conhecer mais sobre a Serra Grande ou fazer um pedido? <br>
+            A gente tá aqui, direto do nordeste para você.
+          </p>
+          <div class="contato-canais reveal">
+            <a href="https://wa.me/5581992681786" target="_blank" rel="noopener" class="canal-btn canal-whats">
+              <span class="canal-icon"></span>
+              <span class="canal-info">
+                <strong>WhatsApp</strong>
+                <span>(81) 99268-1786</span>
+              </span>
+            </a>
+            <a href="https://instagram.com/produtoserragrande" target="_blank" rel="noopener" class="canal-btn canal-insta">
+              <span class="canal-icon"></span>
+              <span class="canal-info">
+                <strong>Instagram</strong>
+                <span>@produtoserragrande</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contato-mapa reveal">
+          <h3>Localização</h3>
+          <p><strong style="color:#fff;">Engenho Serra Grande</strong></p>
+          <p>Zona Rural — Vitória de Santo Antão<br>Pernambuco · Brasil</p>
+          <br>
+          <p class="detalhe">Vendas realizadas por nossa equipe comercial.<br>Entre em contato pelo WhatsApp para pedidos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer>
+    <img src="assets/logo-serra-grande.png" alt="Serra Grande" class="footer-logo"
+         onerror="this.style.display='none'" />
+    <div class="footer-divider"></div>
+    <p>Aguardente Serra Grande · Desde 1898 · Vitória de Santo Antão, PE</p>
+    <br>
+    <p class="footer-aviso">
+      A venda e o consumo de bebidas alcoólicas são proibidos para menores de 18 anos.<br>
+      Beba com moderação. Não beba e dirija. © 2026 Serra Grande. Todos os direitos reservados.
+    </p>
+  </footer>
+
+  <!-- ── Scripts ────────────────────────────────────────────── -->
+  <script>
+    // --- Pop-up +18
+    function confirmarIdade() {
+      document.getElementById('overlay-18').style.display = 'none';
+      sessionStorage.setItem('maiorIdade', 'sim');
+    }
+    function negarIdade() {
+      document.getElementById('overlay-18').style.display = 'none';
+      document.getElementById('overlay-negado').classList.add('ativo');
+    }
+
+    // Verifica se já confirmou nesta sessão
+    if (sessionStorage.getItem('maiorIdade') === 'sim') {
+      document.getElementById('overlay-18').style.display = 'none';
+    }
+
+    // --- Menu mobile
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('aberto');
+    }
+
+    // Fecha menu ao clicar num link
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('nav-links').classList.remove('aberto');
+      });
+    });
+
+    // --- Animações de entrada (Intersection Observer)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visivel');
+          }, i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // --- Fechar menu ao clicar fora
+    document.addEventListener('click', (e) => {
+      const nav = document.getElementById('nav-links');
+      if (nav.classList.contains('aberto') && !e.target.closest('nav')) {
+        nav.classList.remove('aberto');
+      }
+    });
+  </script>
+</body>
+</html>
